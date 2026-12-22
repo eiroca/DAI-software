@@ -38,7 +38,9 @@ Run	DoDraw(demo)
 	Text_Home()
 	pop	PSW
 	jnc	@Exit
+	push	PSW
 	DAI_printC('E')
+	pop	PSW
 	DAI_printHEXinA()
 @Exit	App_Exit(0)
 

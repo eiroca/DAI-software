@@ -17,6 +17,9 @@
 .code
 	.org	PROGSTART
 Main	App_Init()
+	lxi	H, 0
+	dad	SP
+	shld	OldStack
 	Text_Home()
 	Text_Print(WelcomMsg)
 
@@ -53,6 +56,8 @@ CPUError	Text_Print(KOMsg)
 	Text_Print(ErrorMsg)
 	xthl		; Recover Caller Address
 	Text_PrintHex4()
+	lhld	OldStack
+	sphl
 	Text_NL()
 	App_Exit(1)
 

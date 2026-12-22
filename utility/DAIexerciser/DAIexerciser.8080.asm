@@ -23,8 +23,8 @@
 ;
 ; Run a diagnostic test on an 8080/8085 CPU (emulator)
 ;
-; It uses calls to BDOS (C_WRITE and C_WRITESTR) to report progess and status
-; and this calls are assumed intercepted by the emulator (always work).
+; It uses Text output macros to report progress and status
+; (assumed intercepted by the emulator, always working).
 ;
 ; These exerciser is split in two
 ; 1. Preliminary check. To test the minimum instructions needed to proceed
@@ -59,6 +59,9 @@
 
 ; Run Exerciser
 Main	App_Init(30)
+	lxi	H, 0
+	dad	SP
+	shld	OldStack
 	Text_Home()
 	Text_Print(WelcmMsg1)
 	Text_Print(WelcmMsg2)
@@ -77,12 +80,16 @@ Phase2	WriteTrace()
 
 ; Report prechecks failure to the console
 PreTestKO	Text_Print(PreKOMsg)
+	lhld	OldStack
+	sphl
 	App_Exit(1)
 
 ; Report testsuite failure to the console
 TestError	Text_Print(ErrorMsg)
 	xthl		; Recover Caller Address
 	Text_PrintHex4()
+	lhld	OldStack
+	sphl
 	Text_NL()
 	App_Exit(1)
 
@@ -116,6 +123,7 @@ msatSt	.ds	6	; HL,DE,BC
 flgsat	.ds	1	; F
 	.ds	1	; A
 spat	.ds	2	; stack pointer
+OldStack	.word	0	; stack pointer saved at startup
 
 StkMrkBT	.equ	msbt+2
 StkMrkAT	.equ	msat+STATESIZE-2

@@ -59,11 +59,11 @@
 .if	(msg == 1)  && (DEBUG >= 1)
  	; Print Instruction and state
 	pushRegs()
-	C_WRITESTR(crlf)
+	Text_NL()
 	lxi	h,iut
 	mvi	b,IUT_SIZE
 	Text_PrintHexStr()
-    	C_WRITE(' ')
+    	Text_PrintChar(' ')
     	mvi	b,STATESIZE
     	lxi	h,msbt
 	Text_PrintHexStr()
@@ -72,10 +72,10 @@
 .if	(msg == 2)  && (DEBUG >= 2)
 	; Print CRC and state
 	pushRegs()
-	C_WRITESTR(crlf)
+	Text_NL()
 	lxi	h,crcval
 	phex8()
-	C_WRITE(' ')
+	Text_PrintChar(' ')
 	lxi	h,msat
 	mvi	b,STATESIZE
 	Text_PrintHexStr()
@@ -83,11 +83,11 @@
 .endif
 .if	(msg == 3) && (DEBUG >= 3)
 	pushRegs()
-	C_WRITESTR(crlf)
+	Text_NL()
 	lxi	h,counter
 	mvi	b,MASKSIZE
 	Text_PrintHexStr()
-	C_WRITESTR(crlf)
+	Text_NL()
 	lxi	h,counter+MASKSIZE
 	mvi	b,MASKSIZE
 	Text_PrintHexStr()
@@ -95,11 +95,11 @@
 .endif
 .if	(msg == 4) && (DEBUG >= 4)
 	pushRegs()
-	C_WRITESTR(crlf)
+	Text_NL()
 	lxi	h,shifter
 	mvi	b,MASKSIZE
 	Text_PrintHexStr()
-	C_WRITESTR(crlf)
+	Text_NL()
 	lxi	h,shifter+MASKSIZE
 	mvi	b,MASKSIZE
 	Text_PrintHexStr()
@@ -107,8 +107,8 @@
 .endif
 .if	(msg == 6) && (DEBUG >= 6)
 	pushRegs()
-	C_WRITESTR(crlf)
-	C_WRITE(data)
+	Text_NL()
+	Text_PrintChar(data)
 	lxi	h,msat
 	mvi	b,STATESIZE
 	Text_PrintHexStr()

@@ -101,7 +101,11 @@ EndDemo	ClockInterrupt_Done()
 ; Input: A ticks
 ; Output: A = 0
 .function Delay()
-	sta 	ClockTick
+	push	H
+	mov	L, A
+	mvi	H, 0
+	shld	ClockTick
+	pop	H
 @Loop	lda	ClockTick
 	ora	A
 	jz	@Done
